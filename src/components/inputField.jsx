@@ -1,4 +1,4 @@
-export function InputField({ value, label, onChange, placeholder }) {
+export function InputField({ value, label, onChange, placeholder, error }) {
   return (
     <div className="mb-8">
       <div className="text-[#334155] mb-2 mt-3 font-semibold">
@@ -11,6 +11,8 @@ export function InputField({ value, label, onChange, placeholder }) {
         value={value}
         onChange={onChange}
       />
+
+      {error && <div className="text-red-500 text-sm font-normal">{error}</div>}
     </div>
   );
 }
