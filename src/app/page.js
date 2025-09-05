@@ -4,7 +4,7 @@
 // import { Button } from "@/components/Button";
 // import { InputField } from "@/components/inputField";
 
-import { FirstTask, SecondTask } from "@/components";
+import { FirstTask, SecondTask, ThirdTask } from "@/components";
 import { useState } from "react";
 
 export default function Home({}) {
@@ -13,6 +13,10 @@ export default function Home({}) {
     firstName: "",
     lastName: "",
     userName: "",
+    email: "",
+    phoneNumber: "",
+    password: "",
+    confirm: "",
   });
 
   console.log(form);
@@ -20,11 +24,7 @@ export default function Home({}) {
   if (step === "step1") {
     return (
       <div>
-        <FirstTask
-          form={form}
-          onClick={() => setStep("step2")}
-          onChange={setForm}
-        />
+        <FirstTask form={form} setStep={setStep} setForm={setForm} />
       </div>
     );
   }
@@ -32,7 +32,14 @@ export default function Home({}) {
   if (step === "step2") {
     return (
       <div>
-        <SecondTask form={form} onClick={() => setStep("step3")} />
+        <SecondTask form={form} setStep={setStep} setForm={setForm} />
+      </div>
+    );
+  }
+  if (step === "step3") {
+    return (
+      <div>
+        <ThirdTask form={form} setStep={setStep} setForm={setForm} />
       </div>
     );
   }

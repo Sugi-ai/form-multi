@@ -1,7 +1,7 @@
 import { Header, Button, InputField } from "@/components";
 import { useState } from "react";
 
-export function FirstTask({ form, onClick, onChange }) {
+export function FirstTask({ form, setStep, setForm }) {
   const [errors, setErrors] = useState({});
 
   function validateForm() {
@@ -35,7 +35,7 @@ export function FirstTask({ form, onClick, onChange }) {
     setErrors(newErrors);
 
     if (!hasError) {
-      onClick();
+      setStep("step2");
     }
   }
 
@@ -48,7 +48,7 @@ export function FirstTask({ form, onClick, onChange }) {
             label="First name"
             value={form.firstName}
             placeholder="Place holder"
-            onChange={(e) => onChange({ ...form, firstName: e.target.value })}
+            onChange={(e) => setForm({ ...form, firstName: e.target.value })}
             error={errors.firstName}
           />
 
@@ -56,7 +56,7 @@ export function FirstTask({ form, onClick, onChange }) {
             label="Last name"
             value={form.lastName}
             placeholder="Place holder"
-            onChange={(e) => onChange({ ...form, lastName: e.target.value })}
+            onChange={(e) => setForm({ ...form, lastName: e.target.value })}
             error={errors.lastName}
           />
 
@@ -64,7 +64,7 @@ export function FirstTask({ form, onClick, onChange }) {
             label="User name"
             value={form.userName}
             placeholder="Place holder"
-            onChange={(e) => onChange({ ...form, userName: e.target.value })}
+            onChange={(e) => setForm({ ...form, userName: e.target.value })}
             error={errors.userName}
           />
         </div>

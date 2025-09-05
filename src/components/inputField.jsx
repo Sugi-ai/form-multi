@@ -1,4 +1,4 @@
-export function InputField({ value, label, onChange, placeholder, error }) {
+export function InputField({ value, onChange, label, placeholder, error }) {
   return (
     <div className="mb-8">
       <div className="text-[#334155] mb-2 mt-3 font-semibold">
